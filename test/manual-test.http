@@ -1,0 +1,71 @@
+### Configuration
+@host = http://localhost:3000/api
+@apiKey = RAHASIA
+
+### 1. Register User
+POST {{host}}/users
+Content-Type: application/json
+X-API-Key: {{apiKey}}
+
+{
+  "name": "Jonathan Gunawan",
+  "email": "jonathan@example.com",
+  "password": "rahasia"
+}
+
+### 2. Get All Users
+GET {{host}}/users
+X-API-Key: {{apiKey}}
+
+### 3. Create Post
+POST {{host}}/posts
+Content-Type: application/json
+X-API-Key: {{apiKey}}
+
+{
+  "user_id": 1,
+  "caption": "Hi Chat! This is my first post... (jonathan@example.com post)"
+}
+
+### 4. Get All Posts
+GET {{host}}/posts
+X-API-Key: {{apiKey}}
+
+### 5. Get Post Detail
+GET {{host}}/posts/1
+X-API-Key: {{apiKey}}
+
+### 6. Update Post
+PUT {{host}}/posts/1
+Content-Type: application/json
+X-API-Key: {{apiKey}}
+
+{
+  "caption": "Updated caption: This is my first post... (jonathan@example.com post)"
+}
+
+### 7. Create Comment
+POST {{host}}/comments
+Content-Type: application/json
+X-API-Key: {{apiKey}}
+
+{
+  "user_id": 1,
+  "post_id": 1,
+  "comment": "HI juga"
+}
+
+### 8. Get All Comments
+GET {{host}}/comments
+X-API-Key: {{apiKey}}
+
+### 9. Delete Comment
+DELETE {{host}}/comments/1
+X-API-Key: {{apiKey}}
+
+### 10. Delete Post
+DELETE {{host}}/posts/1
+X-API-Key: {{apiKey}}
+
+### 11. Test Unauthorized (No API Key)
+GET {{host}}/users

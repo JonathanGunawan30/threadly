@@ -1,0 +1,512 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Threadly RESTful API",
+    "description": "API Spec for Threadly RESTful API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api"
+    }
+  ],
+  "paths": {
+    "/users": {
+      "post" : {
+        "tags": ["Users API"],
+        "description": "Register new user",
+        "summary": "Register new user",
+        "requestBody": {
+          "content": {
+            "application/json" : {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrUpdateUser"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201" : {
+            "description": "Success register users",
+            "content" : {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type" : "number"
+                    },
+                    "status" : {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref" : "#/components/schemas/User"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags" : ["Users API"],
+        "description": "List all users",
+        "summary": "List all users",
+        "responses": {
+          "200": {
+            "description": "Success get all users",
+            "content": {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items" : {
+                        "$ref" : "#/components/schemas/User"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts": {
+      "get": {
+        "tags" : ["Posts API"],
+        "description": "List all posts",
+        "summary": "List all posts",
+        "responses": {
+          "200": {
+            "description": "Success get all posts",
+            "content": {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items" : {
+                        "$ref" : "#/components/schemas/Post"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags": ["Posts API"],
+        "description": "Create new post",
+        "summary": "Create new post",
+        "requestBody": {
+          "content": {
+            "application/json" : {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePost"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201" : {
+            "description": "Success register posts",
+            "content" : {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type" : "number"
+                    },
+                    "status" : {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref" : "#/components/schemas/Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{postID}": {
+      "get": {
+        "tags": ["Posts API"],
+        "summary": "Get detail post by id",
+        "description": "Get detail post by id",
+        "parameters" : [
+          {
+            "name": "postID",
+            "in": "path",
+            "description": "postID",
+            "required": true,
+            "content": {
+
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success get post detail by id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PostWithComment"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Posts API"],
+        "summary": "Update post",
+        "description": "Update post",
+        "parameters" : [
+          {
+            "name": "postID",
+            "in": "path",
+            "description": "postID",
+            "required": true,
+            "content": {
+
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json" : {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePost"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success get post",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Post"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Posts API"],
+        "summary": "Delete Post",
+        "description": "Delete Post",
+        "parameters": [
+          {
+            "name": "postID",
+            "in": "path",
+            "description": "postID",
+            "required": true,
+            "content": {
+
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success delete post",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comments": {
+      "get": {
+        "tags" : ["Comments API"],
+        "description": "List all Comments",
+        "summary": "List all Comments",
+        "responses": {
+          "200": {
+            "description": "Success get all Comments",
+            "content": {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items" : {
+                        "$ref" : "#/components/schemas/Comment"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Comments API"],
+        "description": "Create new comment",
+        "summary": "Create new comment",
+        "requestBody": {
+          "content": {
+            "application/json" : {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrUpdateComment"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201" : {
+            "description": "Success register Comments",
+            "content" : {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type" : "number"
+                    },
+                    "status" : {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref" : "#/components/schemas/Comment"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comments/{commentID}": {
+      "delete": {
+        "tags": ["Comments API"],
+        "summary": "Delete Comment",
+        "description": "Delete Comment",
+        "parameters": [
+          {
+            "name": "commentID",
+            "in": "path",
+            "description": "commentID",
+            "required": true,
+            "content": {
+
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success delete comment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateOrUpdateUser": {
+        "type" : "object",
+        "properties": {
+          "name" : {
+            "type": "string"
+          },
+          "email": {
+            "type":"string"
+          },
+          "password": {
+            "type":"string"
+          }
+        }
+      },
+      "CreatePost": {
+        "type" : "object",
+        "properties": {
+          "user_id" : {
+            "type": "number"
+          },
+          "caption": {
+            "type":"string"
+          }
+        }
+      },
+      "UpdatePost": {
+        "type" : "object",
+        "properties": {
+          "caption": {
+            "type":"string"
+          }
+        }
+      },
+      "CreateOrUpdateComment": {
+        "type" : "object",
+        "properties": {
+          "user_id" : {
+            "type": "number"
+          },
+          "post_id" : {
+            "type": "number"
+          },
+          "comment": {
+            "type":"string"
+          }
+        }
+      },
+      "User": {
+        "type" : "object",
+        "properties": {
+          "id" : {
+            "type" : "number"
+          },
+          "name" : {
+            "type": "string"
+          },
+          "email" : {
+            "type": "string"
+          }
+        }
+      },
+      "Post": {
+        "type" : "object",
+        "properties": {
+          "id" : {
+            "type" : "number"
+          },
+          "user_id" : {
+            "type": "number"
+          },
+          "caption" : {
+            "type": "string"
+          }
+        }
+      },
+      "PostWithComment": {
+        "type" : "object",
+        "properties": {
+          "id" : {
+            "type" : "number"
+          },
+          "user_id" : {
+            "type": "number"
+          },
+          "caption" : {
+            "type": "string"
+          },
+          "comments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id" : {
+                  "type" : "number"
+                },
+                "comment" : {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Comment": {
+        "type" : "object",
+        "properties": {
+          "id" : {
+            "type" : "number"
+          },
+          "user_id" : {
+            "type": "number"
+          },
+          "post_id" : {
+            "type": "number"
+          },
+          "comment" : {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
